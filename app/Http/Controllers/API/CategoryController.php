@@ -8,14 +8,13 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource .
-     *
-     *
-     */
+    public function __construct()
+    {
+        $this->middleware('auth:api')->except(['index', 'show']);
+    }
     public function index()
     {
-        $categories = Category::all();
+        $categories = Category::orderBy('created_at')->get();
         return response()->json(
             [
                 "message" => 'Categories retrieved successfully',
@@ -23,10 +22,6 @@ class CategoryController extends Controller
             ]
         );
     }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $category = new Category();

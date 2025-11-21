@@ -9,7 +9,8 @@ trait UsesUuid
         static::creating(function ($model) {
             if (empty($model->{$model->getKeyName()})) {
                 $model->{$model->getKeyName()
-                    } = Str::uuid()->toString();
+                    } = Str::ulid()->toBase32();
+                    // uuid()->toString()
             }
         });
     }
